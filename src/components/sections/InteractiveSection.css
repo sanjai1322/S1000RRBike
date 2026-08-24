@@ -1,0 +1,110 @@
+/* =========================================================================
+   InteractiveSection.css — Configurator chapter.
+   Zero colour in UI. Monochrome type only.
+   ========================================================================= */
+
+.chapter--interactive {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding-top: 10rem;
+  padding-bottom: 4rem;
+  padding-left: 3rem;
+  padding-right: 3rem;
+  width: 100%;
+}
+
+.interactive__left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  width: 100%;
+  max-width: 28rem;
+  z-index: 2;
+}
+
+.interactive__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.interactive__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-label-wide);
+  color: var(--ink-2);
+  text-transform: uppercase;
+}
+
+.interactive__heading {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-display-tight);
+  color: var(--ink-0);
+  line-height: 1;
+  margin: 0.25rem 0 0 0;
+}
+
+.interactive__hint {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+  margin: 0.75rem 0 0 0;
+  line-height: 1.5;
+}
+
+.interactive__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+/* --- Utility buttons ----------------------------------------------------- */
+.interactive__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.interactive__action {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: var(--tracking-label-wide);
+  color: var(--ink-2);
+  background: none;
+  border: 1px solid var(--line);
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition:
+    color var(--dur-fast),
+    border-color var(--dur-fast);
+}
+
+.interactive__action:hover {
+  color: var(--ink-0);
+  border-color: var(--line-strong);
+}
+
+/* --- Responsive ---------------------------------------------------------- */
+@media (max-width: 720px) {
+  .chapter--interactive {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    padding-top: 6rem;
+    padding-bottom: 4rem;
+  }
+  .interactive__controls {
+    flex-wrap: wrap;
+  }
+}

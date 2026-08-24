@@ -1,0 +1,75 @@
+/* =========================================================================
+   IntroSection.css — Cinematic Hero (wordmark + statement only)
+   ========================================================================= */
+
+.chapter--intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 3rem 0 3rem;
+  width: 100%;
+}
+
+/* --- Hero title block ---------------------------------------------------- */
+.intro__hero {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 11rem;
+  max-width: 45vw;
+}
+
+.intro__title {
+  margin: 0;
+  line-height: 0.86;
+}
+
+/* The wordmark is a single block: "S 1000" on line 1, "RR" on line 2.
+   clamp() scales down before it wraps; max-width caps it at ~42vw. The <br>
+   guarantees the break point — no reliance on flow. */
+.intro__title-line {
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 3rem + 8vw, 10rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  color: var(--ink-0);
+  display: block;
+  white-space: nowrap;
+}
+
+/* --- Statement ----------------------------------------------------------- */
+.intro__statement {
+  margin: 1.5rem 0 0 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--ink-0);
+  font-style: normal;
+  white-space: nowrap;
+}
+
+/* --- Responsive ---------------------------------------------------------- */
+@media (max-width: 720px) {
+  .chapter--intro {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .intro__hero {
+    max-width: 90vw;
+    margin-bottom: 8rem;
+  }
+
+  .intro__title-line {
+    font-size: clamp(3rem, 2rem + 8vw, 5.5rem);
+  }
+
+  .intro__statement {
+    font-size: 1rem;
+    white-space: normal;
+  }
+}

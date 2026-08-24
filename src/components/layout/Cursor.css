@@ -1,0 +1,37 @@
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  margin-top: -9px;
+  border: 1px solid var(--ink-0);
+  border-radius: 50%;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  mix-blend-mode: difference;
+  transition:
+    width var(--dur-fast) var(--ease-power2-out),
+    height var(--dur-fast) var(--ease-power2-out),
+    margin var(--dur-fast) var(--ease-power2-out),
+    opacity var(--dur-fast) linear;
+  will-change: transform;
+}
+
+.cursor--hover {
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+  background: var(--ink-0);
+}
+
+/* Belt-and-braces: even if JS sets up the cursor, never hide the native one
+   on a coarse pointer (this file's cursor is already unmounted there, but the
+   default system cursor stays available everywhere it should). */
+@media (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+}

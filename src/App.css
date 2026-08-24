@@ -1,0 +1,109 @@
+/* The persistent canvas. Fixed, full viewport, behind everything. */
+.scene-root {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 0;
+  background: #000;
+}
+
+.scene-root canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+body.orbit-mode .scene-root canvas {
+  cursor: none !important;
+}
+
+.orbit-crosshair {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(255, 255, 255, 0.7);
+  font-family: var(--font-mono, monospace);
+  font-size: 1.5rem;
+  pointer-events: none;
+  z-index: 5;
+  display: none;
+}
+
+body.orbit-mode .orbit-crosshair {
+  display: block;
+}
+
+/* --- Scroll track ---------------------------------------------------------
+   Gives the document real height for ScrollTrigger to measure — each
+   .chapter section inside supplies its own 100vh (see Sections.css). Sits
+   above the fixed canvas and is transparent, so the scene shows through.
+   pointer-events MUST stay `none` here. The track spans the full document,
+   so with `auto` it becomes the hit target for every pointer event and
+   silently swallows them before they reach the canvas — verified with
+   elementFromPoint, which returned main.scroll-track across the whole
+   viewport and left the Chapter 06 OrbitControls drag dead. Real content
+   re-enables it via `.chapter > *` in Sections.css. */
+.scroll-track {
+  position: relative;
+  z-index: var(--z-content);
+  width: 100%;
+  pointer-events: none;
+}
+
+/* --- Boot / loading -------------------------------------------------------
+   A thin progress line and a mono percentage on black. Equipment booting,
+   not a web page loading. */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  background: #000;
+  opacity: 1;
+  transition: opacity 380ms ease;
+  pointer-events: none;
+}
+
+.boot--done {
+  opacity: 0;
+}
+
+.boot__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #6d737d;
+}
+
+.boot__pct {
+  color: #c9ced6;
+  font-variant-numeric: tabular-nums;
+}
+
+.boot__track {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  background: #1a1c20;
+  overflow: hidden;
+}
+
+.boot__bar {
+  position: absolute;
+  inset: 0;
+  background: #dfe4ec;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 200ms linear;
+}

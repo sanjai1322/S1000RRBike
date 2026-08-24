@@ -1,0 +1,45 @@
+.magnetic {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(var(--touch-target) + 0.5rem);
+  padding: 0 2.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label-wide);
+  text-transform: uppercase;
+  color: var(--ink-0);
+  text-decoration: none;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  overflow: hidden;
+  transition:
+    border-color var(--dur-fast) var(--ease-power2-out),
+    color var(--dur-fast) var(--ease-power2-out);
+}
+
+.magnetic::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink-0);
+  transform: translateY(101%);
+  transition: transform var(--dur-med) var(--ease-power2-inout);
+  z-index: -1;
+}
+
+.magnetic:hover,
+.magnetic:focus-visible {
+  color: #050505;
+  border-color: var(--ink-0);
+}
+
+.magnetic:hover::before,
+.magnetic:focus-visible::before {
+  transform: translateY(0);
+}
+
+.magnetic__inner {
+  position: relative;
+}

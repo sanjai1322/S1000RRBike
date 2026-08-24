@@ -1,0 +1,93 @@
+[
+  {
+    "label": "00@0",
+    "viewport": "1600x900",
+    "n": 35,
+    "fail": 0,
+    "min": 10.42,
+    "worst": {
+      "cls": "telem__sim-note",
+      "fpx": 10.9,
+      "ratio": 10.42,
+      "pass": true
+    }
+  },
+  {
+    "label": "01@0.16",
+    "viewport": "1600x900",
+    "n": 54,
+    "fail": 0,
+    "min": 11.62,
+    "worst": {
+      "cls": "telem__sim-note",
+      "fpx": 10.9,
+      "ratio": 11.62,
+      "pass": true
+    }
+  },
+  {
+    "label": "02@0.34",
+    "viewport": "1600x900",
+    "n": 33,
+    "fail": 0,
+    "min": 7.71,
+    "worst": {
+      "cls": "inspect-toggle__label",
+      "fpx": 12.2,
+      "ratio": 7.71,
+      "pass": true
+    }
+  },
+  {
+    "label": "03@0.52",
+    "viewport": "1600x900",
+    "n": 33,
+    "fail": 0,
+    "min": 9.37,
+    "worst": {
+      "cls": "inspect-toggle__label",
+      "fpx": 12.2,
+      "ratio": 9.37,
+      "pass": true
+    }
+  },
+  {
+    "label": "04@0.7",
+    "viewport": "1600x900",
+    "n": 32,
+    "fail": 0,
+    "min": 10.67,
+    "worst": {
+      "cls": "inspect-toggle__label",
+      "fpx": 12.2,
+      "ratio": 10.67,
+      "pass": true
+    }
+  },
+  {
+    "label": "05@0.86",
+    "viewport": "1600x900",
+    "n": 33,
+    "fail": 0,
+    "min": 10.6,
+    "worst": {
+      "cls": "telem__sim-note",
+      "fpx": 10.9,
+      "ratio": 10.6,
+      "pass": true
+    }
+  },
+  {
+    "label": "06@1",
+    "viewport": "1600x900",
+    "n": 36,
+    "fail": 0,
+    "min": 9.42,
+    "worst": {
+      "cls": "final__heading",
+      "fpx": 76.8,
+      "ratio": 9.42,
+      "pass": true
+    }
+  }
+]

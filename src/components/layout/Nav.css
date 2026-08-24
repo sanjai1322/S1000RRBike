@@ -1,0 +1,92 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-chrome);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.5rem 3rem 0 3rem;
+  pointer-events: none;
+}
+
+.nav__mark {
+  pointer-events: auto;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-0);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: var(--touch-target);
+  transition: opacity var(--dur-fast) var(--ease-power2-out);
+}
+
+.nav__mark:hover,
+.nav__mark:focus-visible {
+  opacity: 0.72;
+}
+
+.nav__bmw {
+  font-weight: 700;
+}
+
+.nav__m-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5px;
+  height: 0.9em;
+  margin-left: 0.1em;
+}
+
+.nav__m-stripe {
+  width: 4px;
+  height: 100%;
+  transform: skewX(-20deg);
+}
+.nav__m-stripe--light-blue { background: #5c93c4; }
+.nav__m-stripe--dark-blue { background: #1c355e; }
+.nav__m-stripe--red { background: #d6222f; }
+
+.nav__m-letter {
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.1em;
+  margin-left: 1px;
+}
+
+.nav__mark-sub {
+  font-weight: 700;
+  color: var(--ink-1);
+  margin-left: 0.1em;
+}
+
+.nav__readout {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-label-wide);
+  text-transform: uppercase;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.nav__pct {
+  color: var(--ink-1);
+  min-width: 2.6em;
+  text-align: right;
+}
+
+@media (max-width: 720px) {
+  .nav {
+    padding: 1.5rem 1.5rem 0 1.5rem;
+  }
+  .nav__readout span:first-child {
+    display: none;
+  }
+}

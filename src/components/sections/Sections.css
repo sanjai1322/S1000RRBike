@@ -1,0 +1,167 @@
+/**
+ * Sections.css — shared chapter chrome.
+ *
+ * No frosted glass, no rounded SaaS panels, no gradient buttons, no scrim
+ * behind type. Where a block sits over a busy part of the render, the fix is
+ * a directional gradient (fully transparent → mostly transparent black)
+ * behind just that block, never a blurred panel — see .chapter__veil.
+ */
+
+/**
+ * Waypoint alignment offset.
+ *
+ * The camera waypoints in waypoints.ts are progress FRACTIONS that do not
+ * land on section boundaries. With 7 sections the boundaries fall at
+ * N/6 of total scroll (0, .167, .333, .500, .667, .833, 1) while the
+ * waypoints sit at 0, .16, .34, .52, .70, .86, 1. Each chapter's camera
+ * therefore arrives when the viewport is offset from that section's centre —
+ * measured, Chapter 06 sat 144px past its own top edge, which pushed its
+ * heading up under the nav and clipped it.
+ *
+ * Offset per chapter N = viewportHeight × (6 × waypointProgress − N), which
+ * reduces to a clean vh value. Applied as a transform so it shifts the
+ * composition WITHOUT changing layout or document height (6300px must stay
+ * exactly 6300px or the choreography desyncs).
+ *
+ * If waypoints.ts is ever retimed, recompute these — the formula is above.
+ */
+.chapter {
+  position: relative;
+  z-index: var(--z-content);
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  padding: 0 var(--edge-pad);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  pointer-events: none;
+  transform: translateY(var(--wp-offset, 0));
+}
+
+.chapter--specifications {
+  --wp-offset: -4vh;
+}
+.chapter--design {
+  --wp-offset: 4vh;
+}
+.chapter--technology {
+  --wp-offset: 12vh;
+}
+.chapter--performance {
+  --wp-offset: 20vh;
+}
+.chapter--interactive {
+  --wp-offset: 16vh;
+}
+
+.chapter > * {
+  pointer-events: auto;
+}
+
+
+
+.chapter__reveal-wrap {
+  overflow: hidden;
+  display: block;
+}
+
+/**
+ * Directional gradient behind each chapter's type.
+ *
+ * Positioning type into measured-dark regions works, but only for the aspect
+ * ratio it was measured at: the camera's aspect compensation reframes the
+ * machine as the viewport changes, and the dark regions move with it. Tuned
+ * at 1600×900 every chapter cleared 4.5:1; re-measured at 1096×626 nine
+ * elements dropped as low as 1.50:1. Position alone is not robust.
+ *
+ * So each chapter also carries a gradient on the side its type occupies —
+ * opaque-ish at that edge, fully transparent well before the opposite one.
+ * This is a directional gradient, not a scrim over the frame and not a
+ * frosted card: the machine is never veiled on the side it is composed
+ * against, and at every tested viewport it holds contrast above AA.
+ */
+/**
+ * NO PER-CHAPTER SCRIM.
+ *
+ * Every chapter used to paint its own `::before` gradient at `inset: 0` of its
+ * own 100vh box. Because the box clips the gradient, a ramp still at full
+ * strength when it reached the box edge terminated in a one-pixel cliff —
+ * measured at 0.9661 alpha per pixel between waypoints, against 0.0000 at
+ * them. Two chapters on screen meant two cliffs at two different box
+ * boundaries with an undarkened strip between: the seam.
+ *
+ * The scrim is now a single viewport-fixed element owned by <Scrim>, outside
+ * the chapters, interpolating between the geometry each chapter declares in
+ * src/config/scrim.ts. Chapters must not reintroduce a background here.
+ */
+
+/* Retained for markup compatibility; the global scrim does the work now. */
+.chapter__veil {
+  display: none;
+}
+
+.chapter__body {
+  position: relative;
+  max-width: 34rem;
+}
+
+/* Clearly subordinate to the heading: normal width, body weight, secondary
+   ink. Each chapter has exactly one dominant element; this is never it. */
+.chapter__lede {
+  font-size: var(--fs-body-lg);
+  font-weight: var(--w-body);
+  font-stretch: var(--wdth-normal);
+  letter-spacing: 0;
+  color: var(--ink-1);
+  max-width: 30rem;
+}
+
+@media (max-width: 720px) {
+  /**
+   * Narrow viewports have no clear column beside the machine — the camera's
+   * aspect compensation pulls back but the bike still fills the centre of
+   * frame, and desktop's left/right placements land type directly on lit
+   * bodywork. Two changes, in this order:
+   *   1. Anchor content to the bottom third, below the machine.
+   *   2. A directional bottom-up gradient (not a scrim over the whole frame,
+   *      not a blurred card) to hold contrast where the machine's shadow and
+   *      the floor reflection still reach.
+   * The gradient is transparent by 62% height, so the machine itself is never
+   * veiled — only the band the type occupies.
+   */
+  .chapter {
+    padding: 5rem 1.25rem 3.25rem 1.25rem;
+    justify-content: flex-end;
+  }
+
+  .chapter__body {
+    max-width: 100%;
+  }
+
+
+
+  /**
+   * Every chapter bottom-anchors on mobile.
+   *
+   * Doubled class selector on purpose. Each section's own stylesheet is
+   * imported AFTER Sections.css, so a single-class rule here loses the tie to
+   * e.g. `.chapter--design { justify-content: flex-start }` and the block
+   * stays top-anchored in the unshaded band — measured, that left Design's
+   * theme list at 2.04:1. Raising specificity to (0,2,0) makes the mobile
+   * layout authoritative without !important.
+   */
+  .chapter.chapter--intro,
+  .chapter.chapter--specifications,
+  .chapter.chapter--design,
+  .chapter.chapter--technology,
+  .chapter.chapter--performance,
+  .chapter.chapter--interactive,
+  .chapter.chapter--final {
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-top: 5rem;
+    padding-bottom: 5.5rem;
+  }
+}

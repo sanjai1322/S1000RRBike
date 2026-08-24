@@ -1,0 +1,63 @@
+/**
+ * ScrollHUD.css — dev-only.
+ *
+ * Lives beside the component and is imported BY it, so it ships only when the
+ * component does. These rules used to sit in App.css, which meant the HUD's
+ * styles were in the production stylesheet even after the component itself was
+ * gone from the bundle.
+ */
+
+/* --- Debug HUD ------------------------------------------------------------ */
+.hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  min-width: 15rem;
+  padding: 0.75rem 0.9rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: #7d848f;
+  background: rgba(6, 7, 9, 0.72);
+  border-right: 1px solid #16181d;
+  border-bottom: 1px solid #16181d;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hud__bar {
+  height: 1px;
+  width: 100%;
+  margin-bottom: 0.6rem;
+  background: #1c1f25;
+  overflow: hidden;
+}
+
+.hud__barfill {
+  height: 100%;
+  width: 100%;
+  background: #cfd6e2;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.hud__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.hud__k {
+  color: #4d535c;
+  text-transform: uppercase;
+}
+
+.hud__v {
+  color: #cdd3dc;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+

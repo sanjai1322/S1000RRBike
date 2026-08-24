@@ -1,0 +1,32 @@
+/**
+ * Scrim.css — the single global scrim layer.
+ *
+ * Sits between the canvas (--z-canvas: 0) and the content (--z-content: 10).
+ * Fixed to the viewport, so it has no box boundary for a gradient to be
+ * clipped against — which is precisely what produced the seam when every
+ * chapter painted its own.
+ */
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+
+  /* Set imperatively by Scrim.tsx. Declared here so the element has a defined
+     starting state before the first frame runs. */
+  background-image: none;
+
+  /* The gradient is repainted only when the rounded stop values change, but
+     promoting the layer keeps that repaint off the main document's raster. */
+  will-change: background-image;
+  contain: strict;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrim {
+    /* Nothing to hint at: the scrim still tracks scroll, but there is no
+       transition to smooth and no reason to hold a promoted layer. */
+    will-change: auto;
+  }
+}

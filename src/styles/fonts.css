@@ -1,0 +1,45 @@
+/**
+ * fonts.css — self-hosted type.
+ *
+ * Archivo (display/editorial) + Martian Mono (data/telemetry/labels). Both are
+ * self-hosted from public/fonts/, downloaded once from Google Fonts' static
+ * CDN rather than requested from it at runtime — a CDN round-trip blocking
+ * first paint on a scene this heavy is not acceptable.
+ *
+ * Both ship as VARIABLE fonts with TWO axes each, and both axes are used:
+ *
+ *   Archivo       wght 100–900, wdth 62–125%
+ *   Martian Mono  wght 100–800, wdth 75–112.5%
+ *
+ * The width axis is the reason for these families specifically. Expanded for
+ * the wordmark and chapter headings, normal for body, condensed for dense
+ * label runs — three distinct voices from one file each, rather than three
+ * families. `font-stretch` on the @font-face is what exposes wdth to CSS;
+ * without the range declared here the axis is pinned at its default and the
+ * whole point is lost.
+ *
+ * Latin subset only (U+0000–00FF plus the usual punctuation). 90 kB + 38 kB.
+ */
+
+@font-face {
+  font-family: 'Display';
+  src: url('/fonts/archivo-variable.woff2') format('woff2-variations'),
+    url('/fonts/archivo-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+  /* Tabular figures on the display face too: the specifications numerals are
+     display type, and proportional figures make a column of them ragged. */
+  font-feature-settings: 'tnum' 1;
+}
+
+@font-face {
+  font-family: 'Mono';
+  src: url('/fonts/martian-mono-variable.woff2') format('woff2-variations'),
+    url('/fonts/martian-mono-variable.woff2') format('woff2');
+  font-weight: 100 800;
+  font-stretch: 75% 112.5%;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,128 @@
+{
+  "$schema": "./materialRoles.schema.md",
+  "$about": [
+    "Physical role for every material in s1000rr-desktop.glb.",
+    "Hand-editable: this file is the source of truth for classification, not code.",
+    "Any material NOT listed here falls back to `defaultRole` and is printed to the",
+    "console at load, so unclassified surfaces are visible rather than silent.",
+    "",
+    "Roles are defined in src/config/look.ts (LOOK.roles) and all their numbers are",
+    "on leva. Derived from material name + the node(s) each material appears on +",
+    "world-space extent, audited against the GLB — see MATERIAL_REPORT.md.",
+    "",
+    "`nodeOverrides` handles the case a single role per material cannot: a",
+    "material that demonstrably spans two physical roles because it is shared",
+    "across unrelated nodes. Each entry clones the material for that node only.",
+    "EACH CLONE IS A SHADER PROGRAM — do not add one unless the shared role is",
+    "genuinely wrong for that node. See LAP_REPORT.md for the node-to-material",
+    "mapping this was derived from."
+  ],
+  "defaultRole": "plastic",
+
+  "assignments": {
+    "vehicle_paint1": "paint",
+    "bmw_m1krr_livery [PRIMARY]": "paint",
+    "vehicle_generic_smallspecmap [PRIMARY]": "paint",
+    "vehicle_generic_smallspecmap [SECONDARY]": "paint",
+
+    "carbonfiber_001": "carbon",
+    "carbon fiber red": "carbon",
+    "cockpit": "carbon",
+    "ptn_weave_014 w": "carbon",
+    "carbon_mesh_shader_spec.001": "carbon",
+
+    "bmw_m1krr_tyres": "rubber",
+    "bride_alcantara": "rubber",
+
+    "bmw_m1krr_exhaust": "metalPolished",
+    "bmw_m1krr_brakes": "metalPolished",
+    "braided_alu_c": "metalPolished",
+    "plastic.001": "metalPolished",
+
+    "bmw_m1krr_engine": "metalDark",
+    "gold-texture": "metalDark",
+    "black.003": "metalDark",
+    "vehicle_generic_smallspecmap [WHEEL]": "metalDark",
+    "bmw_m1krr_gear": "metalDark",
+    "plastic.004": "metalDark",
+
+    "bmw_m1krr_chain": "metalRaw",
+    "vehicle_generic_smallspecmap.002": "metalRaw",
+    "vehicle_generic_smallspecmap.007": "metalRaw",
+    "vehicle_generic_smallspecmap.026": "metalRaw",
+    "vehicle_generic_smallspecmap.030": "metalRaw",
+    "black": "metalRaw",
+
+    "plastic": "plastic",
+    "plastic_d8": "plastic",
+    "plastic.002": "plastic",
+    "bmw_m1krr_cockpit": "plastic",
+    "vehicle_badges": "plastic",
+    "decal_logo": "plastic",
+    "vehicle_generic_smallspecmap.027": "plastic",
+    "x3_0": "plastic",
+    "x3_0.001": "plastic",
+    "x3_1": "plastic",
+    "x3_3": "plastic",
+    "x3_null": "plastic",
+
+    "glass_500px": "glass",
+    "headlight glass 25%": "glass",
+    "script_rt_dials_race": "glass",
+    "rgbab60000ff": "glass",
+
+    "x3_b03": "emissive",
+    "x3_b04.001": "emissive"
+  },
+
+  "nodeOverrides": [
+    {
+      "material": "bmw_m1krr_engine",
+      "node": "bikedisc_r",
+      "role": "metalPolished",
+      "heatTarget": "rear",
+      "why": "140 tris of the 57,894-tri engine material land on the rear disc carrier. Engine cases and a brake rotor are not the same surface, and the rotor has to carry the heat emissive, which it cannot do while it shares a material with the engine block."
+    },
+    {
+      "material": "bmw_m1krr_engine",
+      "node": "forks_l",
+      "role": "metalPolished",
+      "why": "5,975 tris. Fork tubes are hard-anodised and polished, not cast alloy — they belong with the polished metals, not with the engine cases."
+    },
+    {
+      "material": "bmw_m1krr_brakes",
+      "node": "bikedisc_f",
+      "role": "metalPolished",
+      "heatTarget": "front",
+      "why": "The role is unchanged (bmw_m1krr_brakes is already metalPolished). The clone exists ONLY so the front rotor can hold a different temperature to the rear — the front does 74% of the braking work and is the disc that blooms. bmw_m1krr_brakes is used on exactly two nodes, so cloning for the front leaves the shared original exclusive to the rear and one clone serves both."
+    }
+  ],
+
+  "heatTargets": {
+    "$about": "Which material-on-node pairs receive the brake heat emissive. Front and rear are integrated separately; see src/telemetry/brakeHeat.ts.",
+    "rear": [
+      { "material": "bmw_m1krr_brakes", "node": "bikedisc_r" }
+    ]
+  },
+
+  "notes": {
+    "bmw_m1krr_engine": "57,894 tris — the largest material on the bike. Spans bikedisc_r (140), chassis (43,687), forks_l (5,975) and swingarm (8,092), so one material covers engine cases, a brake rotor carrier, fork legs and the swingarm. chassis and swingarm keep the shared metalDark material; bikedisc_r and forks_l are split out by nodeOverrides above. Verified by scripts/analyse-rig.mjs.",
+    "bmw_m1krr_brakes": "1,796 tris across bikedisc_f (1,284) and bikedisc_r (512) — both genuinely brake rotors, so the ROLE is correct on both and no role-driven clone is needed. Split per node only so the two discs can hold different temperatures.",
+    "bmw_m1krr_gear": "102 tris, split bikedisc_r (68) and chassis (34). The 68 tris on the rear disc are the carrier bobbins. Left on the shared metalDark material deliberately: a fourth shader program for 68 triangles is not worth it, and at that size the surface is not resolvable in any waypoint framing.",
+    "gold-texture": "34,696 tris at Y 0.46-1.00, Z -0.44..-0.03 — the tank/airbox region. This is the surface carrying the blown highlight noted in the brief. Anodised, hence metalDark rather than metalPolished.",
+    "black.003": "42,720 tris packed into Y 0.82-0.99, Z -0.56..-0.38 — the cockpit / triple-clamp / switchgear cluster. Mixed content; classified metalDark because the bulk is anodised clamp and bracket. MEDIUM CONFIDENCE.",
+    "plastic.004": "Spans X -0.36..0.37 at bar height — the handlebars themselves, so metal rather than plastic despite the name.",
+    "plastic.001": "Authored metalness 1.0 already and uses the braided-alu texture. The name is misleading; it is metal.",
+    "cockpit": "Named 'cockpit' but binds the 'carbon fiber red' texture and sits on the handlebars node. Treated as carbon.",
+    "bride_alcantara": "Seat. Alcantara is not rubber, but the rubber preset (near-black, very high roughness, no clearcoat) is the closest available and reads correctly.",
+    "vehicle_generic_smallspecmap.030": "Also the headlight lens on headlight_l, where Bike.tsx clones it per-node for the authored emissive. This role applies to its handlebars usage.",
+    "vehicle_generic_smallspecmap.027": "Carries a stray white emissive factor; handled by the emissive classifier, which runs after roles."
+  },
+
+  "lowConfidence": [
+    "black.003",
+    "gold-texture",
+    "plastic_d8",
+    "vehicle_generic_smallspecmap.002"
+  ]
+}

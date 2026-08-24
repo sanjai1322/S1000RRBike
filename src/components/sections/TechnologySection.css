@@ -1,0 +1,123 @@
+/* =========================================================================
+   TechnologySection.css — Technical annotation rails
+   Two vertical rails (left + right), running 15–85% of viewport height,
+   framing the cockpit camera at centre. No hairlines between items.
+   ========================================================================= */
+
+.chapter--technology {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+}
+
+/* --- Shared rail --------------------------------------------------------- */
+.tech__rail {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 48px;
+  width: 220px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  z-index: 2;
+}
+
+/* Left rail — left-aligned, text flush left */
+.tech__rail--left {
+  left: 3rem;
+  top: 15vh;
+  bottom: 15vh;
+  text-align: left;
+}
+
+/* Right rail — right-aligned, mirrored. Bottom clears the telemetry HUD. */
+.tech__rail--right {
+  right: 3rem;
+  top: 15vh;
+  bottom: 22vh;
+  text-align: right;
+}
+
+/* --- Individual feature -------------------------------------------------- */
+.tech__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+}
+
+.tech__rail--right .tech__item {
+  flex-direction: row-reverse;
+}
+
+.tech__index {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.tech__text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tech__title {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ink-0);
+  text-transform: uppercase;
+}
+
+.tech__sub {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+
+/* --- Responsive ---------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .tech__rail--right {
+    right: 1.5rem;
+  }
+}
+
+@media (max-width: 820px) {
+  .chapter--technology {
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 6rem 1.5rem 4rem 1.5rem;
+  }
+
+  .tech__rail {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
+    gap: 28px;
+  }
+
+  .tech__rail--left {
+    text-align: left;
+    margin-bottom: 2rem;
+  }
+
+  .tech__rail--right {
+    text-align: left;
+  }
+
+  .tech__rail--right .tech__item {
+    flex-direction: row;
+  }
+}

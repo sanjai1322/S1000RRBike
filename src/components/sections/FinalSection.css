@@ -1,0 +1,112 @@
+.chapter--final {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 10.5rem;
+  padding-left: 3rem;
+  padding-right: 3rem;
+  width: 100%;
+}
+
+.final__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  max-width: 34rem;
+}
+
+.final__wordmark-maker {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-display);
+  color: var(--ink-1);
+}
+
+.final__wordmark {
+  margin: 0.15rem 0 1rem 0;
+  display: flex;
+  align-items: center;
+}
+
+.final__m-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 2.8rem;
+  margin-right: 0.4rem;
+}
+
+.final__m-stripe {
+  width: 10px;
+  height: 100%;
+  transform: skewX(-20deg);
+}
+.final__m-stripe--light-blue { background: #5c93c4; }
+.final__m-stripe--dark-blue { background: #1c355e; }
+.final__m-stripe--red { background: #d6222f; }
+
+.final__m-letter {
+  font-style: italic;
+  font-weight: 800;
+  font-size: 3.2rem;
+  color: var(--ink-0);
+  margin-left: 3px;
+}
+
+.final__wordmark-model {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.25rem + 3.5vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: var(--tracking-display-tight);
+  color: var(--ink-0);
+  margin-left: 0.4rem;
+}
+
+.final__begin-text {
+  font-family: var(--font-display);
+  font-size: var(--fs-body-lg);
+  font-weight: 400;
+  color: var(--ink-0);
+}
+
+.final__bottom-center {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.final__scroll-hint {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-label-wide);
+  color: var(--ink-2);
+}
+
+.final__footer {
+  position: absolute;
+  bottom: 4.8rem;
+  left: 3rem;
+}
+
+.final__footer-note {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: var(--tracking-label-wide);
+  color: var(--ink-2);
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+@media (max-width: 720px) {
+  .chapter--final {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    padding-top: 6rem;
+  }
+  .final__footer {
+    left: 1.5rem;
+    bottom: 7.5rem;
+  }
+}

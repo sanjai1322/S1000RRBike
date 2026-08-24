@@ -1,0 +1,139 @@
+/**
+ * tokens.css — the type system and design tokens, as CSS custom properties.
+ *
+ * Type pairing: Archivo (display/editorial) + Martian Mono (data/labels).
+ * Both are variable with a WIDTH axis as well as weight, and the width axis is
+ * used as a real typographic dimension rather than left at default:
+ *
+ *   --wdth-expanded  wordmark, chapter headings — the widest, most deliberate
+ *   --wdth-normal    body copy and lede
+ *   --wdth-condensed dense label runs, where wide tracking would otherwise
+ *                    push a line past its column
+ *
+ * The contrast the brief asks for — tight negative tracking on big display
+ * type, wide positive tracking on small mono labels — is encoded once here as
+ * --tracking-display / --tracking-label, not repeated per component.
+ *
+ * Colour: near-monochrome, matching the scene's own "deep black, graphite,
+ * restrained white" direction from the material pass. The only saturated
+ * colour is a three-tone accent lifted from BMW M's own stripe (blue / violet
+ * / red) — used at 2px scale only (focus rings, the active rail mark, hover
+ * underlines), never as a fill. Text is warm-white, not cool-white, so it
+ * reads as distinct from the render's own cool rim-light highlights.
+ */
+
+:root {
+  /* --- type families -------------------------------------------------- */
+  --font-display: 'Youth', 'Display', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'PP Neue Montreal', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* --- width axis (font-stretch) ----------------------------------------
+     Archivo spans 62–125%, Martian Mono 75–112.5%. These three stops are the
+     only widths used anywhere; picking arbitrary values per component is how
+     a variable axis turns into noise. */
+  --wdth-expanded: 118%;
+  --wdth-normal: 100%;
+  --wdth-condensed: 86%;
+  --wdth-mono-condensed: 88%;
+
+  /* --- weight ------------------------------------------------------------
+     The previous setting ran Light everywhere, which is what made display
+     type read thin and templated. Display headings now carry real weight;
+     the hierarchy is built from weight and width, not from size alone. */
+  --w-display: 700;
+  --w-heading: 600;
+  --w-subheading: 500;
+  --w-body: 400;
+  --w-label: 500;
+
+  /* --- type scale (fluid) ----------------------------------------------
+     Oversized sizes exist for the one or two moments per chapter that earn
+     them: the intro wordmark, the spec numerals, the performance/final
+     statements. Everything else reads at --fs-body or smaller. */
+  --fs-display-2xl: clamp(4.5rem, 5rem + 8vw, 12rem);
+  --fs-display-xl: clamp(3rem, 2.2rem + 7vw, 8rem);
+  --fs-display-lg: clamp(2.25rem, 1.6rem + 4vw, 4.5rem);
+  --fs-display-md: clamp(1.5rem, 1.1rem + 2vw, 2.5rem);
+  --fs-body-lg: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem);
+  --fs-body: clamp(0.9rem, 0.85rem + 0.2vw, 1rem);
+  --fs-label: 0.76rem;
+  --fs-micro: 0.68rem;
+  /* The rail was ~8px and read as broken UI rather than as type. */
+  --fs-rail: 0.82rem;
+
+  /* --- tracking ----------------------------------------------------------
+     This contrast — tight negative on display, wide positive on mono labels —
+     is most of what makes the type read as editorial rather than generic. */
+  --tracking-display: -0.03em;
+  --tracking-display-tight: -0.045em;
+  --tracking-body: 0;
+  --tracking-label: 0.18em;
+  --tracking-label-wide: 0.26em;
+
+  --lh-display: 0.98;
+  --lh-body: 1.6;
+  --lh-label: 1.4;
+
+  /* --- colour ------------------------------------------------------------ */
+  --ink-0: #f4f2ec; /* primary text — warm white, not cool white */
+  --ink-1: #c9c6bd; /* secondary / supporting copy */
+  --ink-2: #8a877e; /* tertiary / mono labels at rest */
+  --ink-3: #55534c; /* faint / disabled / rail inactive */
+
+  /* Small mono text that sits DIRECTLY over the live render must not use
+     --ink-2. Measured against the actual rendered frame, --ink-2 lands at
+     3.2–4.6:1 over the darker parts of the bodywork and as low as 1.7:1 over
+     a blown highlight — under the 4.5:1 AA floor for text this size. This
+     token is the floor for anything overlapping the canvas; --ink-2 stays in
+     use only for chrome that sits on guaranteed black (nav, rail).
+     See CONTENT_REPORT.md for the per-chapter measurements. */
+  --ink-on-render: var(--ink-1);
+  --line: rgba(244, 242, 236, 0.14); /* hairlines, rule separators */
+  --line-strong: rgba(244, 242, 236, 0.28);
+
+  --bg-veil: rgba(0, 0, 0, 0.001); /* see note in section CSS — never a scrim */
+
+  /* BMW M stripe, restrained: 2px scale only, never a fill. */
+  --m-blue: #1b6fd6;
+  --m-violet: #6a3ec2;
+  --m-red: #d6222f;
+
+  /* --- motion --------------------------------------------------------
+     Approximations of the GSAP eases already used in waypoints.ts, so CSS
+     transitions (hover states, focus) feel like they belong to the same
+     machine as the scroll-linked motion. Heavy, precise, controlled — no
+     bounce, nothing elastic. */
+  --ease-power1-inout: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-power2-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-power2-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --dur-fast: 220ms;
+  --dur-med: 420ms;
+  --dur-slow: 720ms;
+
+  /* --- layout -------------------------------------------------------- */
+  --rail-w: 3.2rem;
+  --edge-pad: clamp(1.25rem, 4vw, 3.5rem);
+  --content-max: 90rem;
+
+  /* --- z-index scale ---------------------------------------------------
+     Canvas is 0. Boot overlay 10. Content sits above both; HUD (dev-only)
+     sits above content. Cursor sits above everything. */
+  --z-canvas: 0;
+  --z-boot: 10;
+  --z-content: 10;
+  --z-chrome: 15;
+  --z-hud: 20;
+  --z-cursor: 30;
+
+  --touch-target: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-med: 1ms;
+    --dur-slow: 1ms;
+  }
+}
