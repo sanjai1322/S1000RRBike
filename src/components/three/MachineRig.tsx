@@ -70,7 +70,7 @@ import { HEAT_COLOR_STOPS, heatIntensity, heatRoughness } from '../../telemetry/
 import type { HeatRamp } from '../../telemetry/brakeHeat'
 import { DISC_HEAT_MATERIALS, RIG_NODE_NAMES, useBikeRoot } from './Bike'
 import type { LapController } from '../../telemetry/useLapState'
-import type { ScrollController } from '../../scroll/useScrollProgress'
+import type { ScrollState } from '../../scroll/useScrollProgress'
 
 const DEG = Math.PI / 180
 
@@ -126,7 +126,7 @@ function wheelRadius(manifest: Manifest, key: string): number {
 
 interface MachineRigProps {
   lap: LapController
-  scroll: ScrollController
+  scroll: { state: React.RefObject<Pick<ScrollState, 'progress' | 'reducedMotion'> & Partial<Pick<ScrollState, 'active'>>> }
   amplitudes: RigAmplitudes
   heatRamp: HeatRamp
   /** True while inspect mode wants the machine level and idle. */

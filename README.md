@@ -1,57 +1,42 @@
-# BMW S 1000 RR - 3D Web Experience
+# BMW S 1000 RR
 
-An immersive, high-performance 3D web experience showcasing the BMW S 1000 RR. Built with React, Three.js, React Three Fiber, and GSAP, this project delivers a cinematic scrolling journey through the motorcycle's design, specifications, and performance.
+An independent motorcycle showcase built with React, Vite, GSAP and Three.js.
 
-![BMW S 1000 RR Desktop Preview](./public/screenshot-desktop.png)
+![S 1000 RR model page](./previews/desktop.jpg)
 
-## Features
+[Mobile preview](./previews/mobile.jpg) · [3D studio preview](./previews/studio.jpg)
 
-- **Cinematic 3D Rendering**: High-quality 3D models with advanced materials (paint, carbon fiber, metals) and lighting (HDR environment, soft shadows, rim lighting).
-- **Scroll-Driven Animation**: Smooth, synchronized camera movements and UI reveals tied to the user's scroll position, powered by GSAP and Lenis.
-- **Interactive Inspection Mode**: Users can freely rotate and inspect the motorcycle at any time.
-- **Dynamic Telemetry HUD**: A reactive Heads-Up Display that simulates speed and gear changes as you explore the performance section.
-- **Responsive Design**: Carefully crafted layouts that look stunning on both ultra-wide desktop monitors and narrow mobile screens.
+## Run locally
 
-## Technologies Used
+From the directory containing package.json, use Node 24 and run
 
-- **React 19**: Modern UI component architecture.
-- **Three.js & React Three Fiber**: Core 3D rendering engine and React reconciler for building 3D scenes.
-- **Drei**: Useful helpers and abstractions for React Three Fiber.
-- **GSAP & ScrollTrigger**: Industry-standard animation library for scroll-based choreography.
-- **Lenis**: Smooth scrolling library for a premium feel.
-- **Vite**: Next-generation frontend tooling for blazing fast development and builds.
+```sh
+npm ci
+npm run dev
+```
 
-## Getting Started
+To check and serve a production build, run
 
-To run this project locally:
+```sh
+npm run lint
+npm run build
+npm run preview
+```
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/sanjai1322/S1000RRBike.git
-   cd S1000RRBike
-   ```
+Deploy the contents of `dist/` at the site root. Serve the models over HTTP with the rest of the static files.
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+## Experience
 
-3. **Start the development server:**
-   ```bash
-   npm run dev
-   ```
+- The product page offers three paint previews, an image zoom, detailed feature photography, specifications and Indian-market prices. Book a test ride opens the BMW Motorrad India site.
+- The page uses GSAP ScrollTrigger with native scrolling. Reduced motion disables the automatic reveals, image movement and camera transitions.
+- The inline 3D studio loads the desktop or mobile GLB near the viewport and enables orbit, zoom, preset views and five illustrative finishes. Browsers without WebGL 2 receive the still gallery.
+- The optional lap plays the hand-authored trace in `src/telemetry/lapTrace.ts`. Speed, gear, engine speed and bike motion are simulated.
+- `src/App.tsx` contains the page, data and navigation. `src/Studio.tsx` loads the Three.js scene on demand. The previous seven-chapter reports and captures describe the earlier version.
 
-4. **Build for production:**
-   ```bash
-   npm run build
-   ```
+## Sources and credits
 
-## Design Notes
+[Model information](https://www.bmw-motorrad.in/en/models/sport/s1000rr.html) and [technical data](https://www.bmw-motorrad.in/en/models/sport/s1000rr/technicaldata.html) come from BMW Motorrad India. Prices come from the [BMW India price list](https://www.bmw-motorrad.in/content/dam/bmwmotorradnsc/marketIN/common/multiimages/new-updated-nov-pricelist.pdf) effective 26 November 2026. Update priceList and the overview price in src/App.tsx when the published prices change.
 
-- **Lighting**: The scene uses a carefully tuned rig with key, fill, and rim lights to accentuate the motorcycle's curves and carbon fiber textures.
-- **Materials**: Custom PBR materials ensure the paint looks deep and glossy, while the carbon fiber and metals react realistically to the environment.
-- **Typography**: Uses modern, technical fonts to match the high-performance nature of the subject.
+The gallery and detail artwork are AI-generated concept images. The studio uses the project's existing model, which differs from the artwork in bodywork and paint. Neither is a production configurator.
 
-## Disclaimer
-
-This is an unofficial design exercise and is not affiliated with or endorsed by BMW AG. "S 1000 RR" is a trademark of BMW AG.
+This project is an unofficial design study and is unaffiliated with BMW AG. BMW and S 1000 RR are trademarks of BMW AG.

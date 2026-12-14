@@ -14,9 +14,7 @@ import type { GLTF } from 'three-stdlib'
 import { useManifest } from '../../hooks/useManifest'
 import type { Manifest } from '../../hooks/useManifest'
 import type { LookConfig, MaterialRole, RolePreset } from '../../config/look'
-import { FINISHES, type Finish } from '../../config/finishes'
-import { sceneStore } from '../../store/sceneStore'
-import gsap from 'gsap'
+import type { Finish } from '../../config/finishes'
 import materialRoles from '../../config/materialRoles.json'
 
 /**
@@ -502,7 +500,15 @@ export function applyMaterialOverrides(
       // replacing it, so every finish keeps the reflectance range look.ts was
       // dialled to and only modulates its hue. A tint of #ffffff is a true
       // no-op, which is what the three achromatic finishes use.
-      if (finish && finish.tint !== '#ffffff') mat.color.multiply(TINT.set(finish.tint))
+      if (finish) {
+        mat.color.multiply(TINT.set(finish.tint))
+        mat.roughness = finish.roughness
+        mat.metalness = finish.metalness
+        if ('clearcoat' in mat) {
+          mat.clearcoat = finish.clearcoat
+          mat.clearcoatRoughness = finish.clearcoatRoughness
+        }
+      }
       applyIridescence(mat, finish ?? null)
     }
 
@@ -813,55 +819,6 @@ export function Bike({
       applyHeadlightEmissive(rootRef.current, manifest, look)
     }
   }, [materials, manifest, look, finish, nodeOverrides])
-
-  // Subscribe to sceneStore and tween paint materials
-  useLayoutEffect(() => {
-    const unsubscribe = sceneStore.subscribe((finishId) => {
-      const finish = FINISHES.find(f => f.id === finishId)
-      if (!finish) return
-
-      const paintMatNames = new Set(manifest.paintMaterials)
-      const matsToTween: AnyStandardMaterial[] = []
-
-      for (const name of paintMatNames) {
-        if ((materials as any)[name]) matsToTween.push((materials as any)[name] as AnyStandardMaterial)
-      }
-
-      for (const mat of matsToTween) {
-        // We use gsap to tween the color, clearcoat, and roughness
-        const targetColor = new THREE.Color(finish.tint)
-        const t = 0.5
-        const linear = look.paint.darkFloor + (look.paint.darkCeil - look.paint.darkFloor) * t
-        const encoded = linearToSrgb(linear)
-        const base = new THREE.Color().setRGB(encoded, encoded, encoded, THREE.SRGBColorSpace)
-        if (finish.tint !== '#ffffff') base.multiply(targetColor)
-        
-        gsap.to(mat.color, {
-          r: base.r,
-          g: base.g,
-          b: base.b,
-          duration: 1.0,
-          ease: 'power2.inOut',
-        })
-        
-        gsap.to(mat, {
-          roughness: finish.roughness,
-          metalness: finish.metalness,
-          clearcoat: finish.clearcoat,
-          clearcoatRoughness: finish.clearcoatRoughness,
-          duration: 1.0,
-          ease: 'power2.inOut',
-          onUpdate: () => {
-            applyIridescence(mat, finish)
-            mat.needsUpdate = true
-          }
-        })
-      }
-    })
-    return () => {
-      unsubscribe()
-    }
-  }, [materials, manifest, look, finish])
 
   // Publish the RENDERED root. Consumers that need live node transforms — the
   // machine rig, and the camera targets — must resolve against this tree, not

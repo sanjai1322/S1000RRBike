@@ -26,7 +26,7 @@ function shotWriter() {
     configureServer(server: { middlewares: { use: (fn: unknown) => void } }) {
       server.middlewares.use((req: IncomingMessage, res: ServerResponse, next: () => void) => {
         if (req.url?.startsWith('/__harness.js') && req.method === 'GET') {
-          const file = path.resolve(__dirname, 'scripts/harness.js')
+          const file = path.resolve(import.meta.dirname, 'scripts/harness.js')
           res.statusCode = 200
           res.setHeader('content-type', 'application/javascript')
           res.end(fs.readFileSync(file, 'utf-8'))
@@ -75,7 +75,7 @@ export default defineConfig(({ command }) => ({
      * Dev is untouched.
      */
     alias: (command === 'build'
-      ? { leva: path.resolve(__dirname, 'src/debug/leva-stub.ts') }
+      ? { leva: path.resolve(import.meta.dirname, 'src/debug/leva-stub.ts') }
       : {}) as Record<string, string>,
     // leva (and the r3f stack) each resolve their own React during dep
     // pre-bundling, which produces two React instances and an "Invalid hook
